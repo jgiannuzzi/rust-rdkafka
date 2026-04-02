@@ -1,6 +1,6 @@
 [package]
 name = "rdkafka"
-version = "0.39.0"
+version = "0.39.0+gr.1"
 authors = ["Federico Giraud <giraud.federico@gmail.com>"]
 repository = "https://github.com/fede1024/rust-rdkafka"
 readme = "README.md"
@@ -54,9 +54,6 @@ dynamic-linking = ["rdkafka-sys/dynamic-linking"]
 dynamic_linking = ["rdkafka-sys/dynamic_linking"]
 ssl = ["rdkafka-sys/ssl"]
 ssl-vendored = ["rdkafka-sys/ssl-vendored"]
-gssapi = ["rdkafka-sys/gssapi"]
-gssapi-vendored = ["rdkafka-sys/gssapi-vendored"]
-sasl = ["rdkafka-sys/sasl"]
 libz = ["rdkafka-sys/libz"]
 libz-static = ["rdkafka-sys/libz-static"]
 curl = ["rdkafka-sys/curl"]

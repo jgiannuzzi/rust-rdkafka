@@ -128,16 +128,6 @@ fn build_librdkafka() {
         configure_flags.push("--disable-ssl".into());
     }
 
-    if env::var("CARGO_FEATURE_GSSAPI").is_ok() {
-        configure_flags.push("--enable-gssapi".into());
-        if let Ok(sasl2_root) = env::var("DEP_SASL2_ROOT") {
-            cflags.push(format!("-I{}/include", sasl2_root));
-            ldflags.push(format!("-L{}/lib", sasl2_root));
-        }
-    } else {
-        configure_flags.push("--disable-gssapi".into());
-    }
-
     if env::var("CARGO_FEATURE_LIBZ").is_ok() {
         // There is no --enable-zlib option, but it is enabled by default.
         if let Ok(z_root) = env::var("DEP_Z_ROOT") {
@@ -275,28 +265,6 @@ fn build_librdkafka() {
         config.register_dep("openssl");
     } else {
         config.define("WITH_SSL", "0");
-    }
-
-    if env::var("CARGO_FEATURE_GSSAPI").is_ok() {
-        config.define("WITH_SASL", "1");
-        config.register_dep("sasl2");
-        if let Ok(sasl2_root) = env::var("DEP_SASL2_ROOT") {
-            cmake_library_paths.push(format!("{}/lib", sasl2_root));
-
-            config.cflag(format!("-I{}/include", sasl2_root));
-            config.cxxflag(format!("-I{}/include", sasl2_root));
-            config.cflag(format!("-L{}/lib", sasl2_root));
-            config.cxxflag(format!("-L{}/lib", sasl2_root));
-
-            //FIXME: Update librdkafka to use find_package for finding sasl2 instead of pkg-config
-            let pkgconfig_path = format!("{}/../sasl2", sasl2_root);
-            let existing = env::var("PKG_CONFIG_PATH").unwrap_or_default();
-            let new_pkg_config_path = format!("{}:{}", pkgconfig_path, existing);
-            println!("Setting PKG_CONFIG_PATH to {}", new_pkg_config_path);
-            env::set_var("PKG_CONFIG_PATH", new_pkg_config_path);
-        }
-    } else {
-        config.define("WITH_SASL", "0");
     }
 
     if env::var("CARGO_FEATURE_ZSTD").is_ok() {

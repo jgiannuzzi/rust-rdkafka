@@ -54,10 +54,6 @@
 //!     OpenSSL library is dynamically linked, but static linking of the version
 //!     bundled with the [openssl-sys] crate can be requested with the
 //!     `ssl-vendored` feature.
-//!   * The **`gssapi`** feature enables SASL GSSAPI support with Cyrus
-//!     libsasl2. By default the system's libsasl2 is dynamically linked, but
-//!     static linking of the version bundled with the [sasl2-sys] crate can be
-//!     requested with the `gssapi-vendored` feature.
 //!   * The **`libz`** feature enables support for zlib compression. This
 //!     feature is enabled by default. By default, the system's libz is
 //!     dynamically linked, but static linking of the version bundled with the
@@ -88,14 +84,10 @@
 //! [mklove]: https://github.com/edenhill/mklove
 //! [openssl-sys]: https://crates.io/crates/openssl-sys
 //! [rdkafka]: https://docs.rs/rdkafka
-//! [sasl2-sys]: https://docs.rs/sasl2-sys
 //! [zstd-sys]: https://crates.io/crates/zstd-sys
 
 #[cfg(feature = "openssl-sys")]
 extern crate openssl_sys;
-
-#[cfg(feature = "sasl2-sys")]
-extern crate sasl2_sys;
 
 #[cfg(feature = "libz-sys")]
 extern crate libz_sys;

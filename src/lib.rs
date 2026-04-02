@@ -154,7 +154,6 @@
 //! * `zlib`: optional, but included by default (feature: `libz`)
 //! * `cmake`: optional, *not* included by default (feature: `cmake-build`)
 //! * `libssl-dev`: optional, *not* included by default (feature: `ssl`)
-//! * `libsasl2-dev`: optional, *not* included by default (feature: `gssapi`)
 //! * `libzstd-dev`: optional, *not* included by default (feature: `zstd-pkg-config`)
 //!
 //! Note that using the CMake build system, via the `cmake-build` feature, is
